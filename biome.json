@@ -24,7 +24,8 @@
     }
   },
   "javascript": {
-    "formatter": { "quoteStyle": "single", "trailingCommas": "none" }
+    "formatter": { "quoteStyle": "single", "trailingCommas": "none" },
+    "jsxRuntime": "transparent"
   },
   "json": {
     "formatter": {
@@ -35,7 +36,27 @@
     "enabled": true,
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":PACKAGE:",
+              ["@/assets/**"],
+              ":BLANK_LINE:",
+              [
+                "@/common/**",
+                "@/lib/**",
+                "@/api/**",
+                "@/utils/**",
+                "@/components/**",
+                "@/hooks/**",
+                "@/store/**"
+              ],
+              ":BLANK_LINE:",
+              ["./**"]
+            ]
+          }
+        }
       }
     }
   }
